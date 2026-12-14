@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VRMおしゃべりAI</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+"@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.3.3/lib/three-vrm.module.min.js"}}</script>
+</head>
+<body>
+<div id="stage"><p id="status">読み込み中…</p></div>
+<aside>
+  <div id="net" role="status"></div>
+  <div id="log" aria-live="polite"></div>
+  <div class="row"><input type="text" id="text" placeholder="話しかけてね" aria-label="メッセージ"><button id="send" class="main">送信</button><button id="mic">マイク</button><button id="stop">停止</button></div>
+  <details><summary>AIの設定</summary>
+    <label>オンライン時のAI<select id="engine"><option value="web">無料のWeb AI（ダウンロードなし）</option><option value="gemini">Gemini（自分のAPIキー）</option><option value="local">端末内AI（ダウンロード）</option></select></label>
+    <label>Gemini APIキー<input type="password" id="key" autocomplete="off"></label>
+    <label>Geminiのモデル<input type="text" id="gmodel" value="gemini-flash-latest"></label>
+    <label>端末内AI<select id="model"><option value="onnx-community/Qwen3-0.6B-ONNX">軽量 Qwen3 0.6B</option><option value="onnx-community/Qwen2.5-1.5B-Instruct">高品質 Qwen2.5 1.5B</option></select></label>
+    <label>オフラインに備えてダウンロード<input type="checkbox" id="offline"></label>
+  </details>
+  <details><summary>表情と口の調整</summary>
+    <label>口の開き<input type="range" id="mouth" min="0" max="1" step=".05" value=".75"></label>
+    <label>表情の強さ<input type="range" id="power" min="0" max="1" step=".05" value=".7"></label>
+    <label>話す速さ<input type="range" id="rate" min=".6" max="1.6" step=".05" value="1.05"></label>
+    <label>声の高さ<input type="range" id="pitch" min=".5" max="2" step=".05" value="1.25"></label>
+    <label>声<select id="voice" style="max-width:220px"></select></label>
+    <div class="row" id="faces"></div>
+    <button id="test">口パクを試す</button>
+  </details>
+  <label class="file">別のVRMを使う<input type="file" id="file" accept=".vrm"></label>
+</aside>
+<script>addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'||e.filename)document.getElementById('status').textContent='アプリを開始できませんでした。app.js があるか確認して再読み込みしてください '+(e.message||'')},true)</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

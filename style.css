@@ -1,0 +1,18 @@
+:root{color-scheme:light;--sky:#dcecfb;--panel:#fff;--ink:#17304d;--line:#b7cde4;--blue:#2168c4;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--sky:#0f1d33;--panel:#172a46;--ink:#e6f0fc;--line:#34507a;--blue:#7ab6ff;--on:#0f1d33}}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:1fr minmax(300px,380px);font:15px/1.6 "Hiragino Maru Gothic ProN","BIZ UDPGothic",Meiryo,sans-serif;color:var(--ink);background:var(--sky)}
+#stage{position:relative;min-height:0;overflow:hidden}canvas{display:block}
+#status{position:absolute;left:12px;bottom:12px;right:12px;margin:0;pointer-events:none}
+aside{background:var(--panel);display:flex;flex-direction:column;gap:10px;padding:14px;min-height:0;overflow:auto}
+#log{flex:1;min-height:140px;overflow:auto}
+#log p{margin:0 0 8px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);white-space:pre-wrap}
+#log p.me{margin-left:32px;background:var(--sky)}
+button,select,input[type=text],.file{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+button{cursor:pointer}button.main{background:var(--blue);color:var(--on);border-color:var(--blue)}button:disabled{opacity:.5}
+.row{display:flex;gap:6px;flex-wrap:wrap}.row input[type=text]{flex:1;min-width:0}
+label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:52dvh auto;height:auto}}
+input[type=password]{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:7px}
+label select,label input[type=text],label input[type=password]{max-width:200px;min-width:0}
+details label{margin:6px 0}
